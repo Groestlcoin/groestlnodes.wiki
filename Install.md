@@ -53,7 +53,7 @@
     EXEC=/usr/local/bin/redis-server
     CLIEXEC=/usr/local/bin/redis-cli
     PIDFILE=/var/run/redis_6379.pid
-    CONF="/etc/redis/0.conf"
+    CONF="/etc/redis/6379.conf"
     REDISSOCKET="/tmp/redis.sock"
     REDISPASSWORD="d74fe559c0"
 
