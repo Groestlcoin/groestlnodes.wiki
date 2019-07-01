@@ -7,7 +7,7 @@
 
 #### Install Packages
 
-    aptitude -y install apt-transport-https build-essential dirmngr htop python-dev python-pip sudo tcl tcpdump unzip
+    aptitude -y install apt-transport-https build-essential dirmngr htop python-dev python-pip tcl tcpdump unzip
 
 #### Update /root/.bashrc
 
@@ -26,28 +26,28 @@
 
 #### Install tor
 
-    sudo vi /etc/apt/sources.list.d/tor.list
+    vi /etc/apt/sources.list.d/tor.list
         deb https://deb.torproject.org/torproject.org stretch main
         deb-src https://deb.torproject.org/torproject.org stretch main
 
-    sudo gpg --recv A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89
-    sudo gpg --export A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89 | sudo apt-key add -
-    sudo aptitude update
-    sudo aptitude install tor deb.torproject.org-keyring
+    gpg --recv A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89
+    gpg --export A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89 | apt-key add -
+    aptitude update
+    aptitude install tor deb.torproject.org-keyring
 
-    sudo vi /etc/tor/torrc
+    vi /etc/tor/torrc
         Log notice file /var/log/tor/notices.log
 
-    sudo service tor reload
+    service tor reload
 
 #### Install Redis
 
     cd; wget http://download.redis.io/releases/redis-5.0.5.tar.gz
     tar xzf redis-5.0.5.tar.gz; cd redis-5.0.5; make; make test
-    sudo make install
-    cd utils; sudo bash install_server.sh
+    make install
+    cd utils; bash install_server.sh
 
-    sudo vi /etc/init.d/redis_6379
+    vi /etc/init.d/redis_6379
     ***************************************************************************
     #!/bin/sh
     EXEC=/usr/local/bin/redis-server
@@ -118,9 +118,9 @@
     esac
     ***************************************************************************
 
-    sudo update-rc.d redis_6379 defaults
+    update-rc.d redis_6379 defaults
 
-    sudo vi /etc/redis/6379.conf
+    vi /etc/redis/6379.conf
         unixsocket /tmp/redis.sock
         unixsocketperm 777
         #save 900 1
@@ -136,7 +136,7 @@
 
 #### Reboot Server
 
-    sudo reboot
+    reboot
 
 
 #### Launch Crawler
